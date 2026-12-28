@@ -176,8 +176,42 @@ body {
   .go { display: none; }
   .icon { width: 50px; height: 50px; font-size: 26px; border-radius: 14px; }
 }
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: calc(-1 * clamp(12px, 2.4vh, 24px)) 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--faint);
+}
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--quiet);
+  font-weight: 600;
+  text-decoration: none;
+  outline: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.contact-mail svg { width: 15px; height: 15px; flex-shrink: 0; }
+.contact-mail:hover {
+  color: var(--text);
+  background: var(--accent-stock-bg);
+}
+.contact-mail:focus-visible {
+  outline: 2px solid var(--accent-stock);
+  outline-offset: 1px;
+  color: var(--text);
+}
 @media (prefers-reduced-motion: reduce) {
-  .card, .go svg { transition: none; }
+  .card, .go svg, .contact-mail { transition: none; }
   .card:hover { transform: none; }
 }
 </style>
@@ -203,6 +237,11 @@ body {
       <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
   </div>
+  <footer class="contact">
+    <span>문의</span>
+    <span aria-hidden="true">·</span>
+    <a class="contact-mail" href="mailto:help@jskim.kr" aria-label="이메일로 문의하기: help@jskim.kr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg><span>help@jskim.kr</span></a>
+  </footer>
 </main>
 </body>
 </html>
