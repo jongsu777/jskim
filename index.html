@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jskim.kr</title>
+<meta name="description" content="jskim.kr — Stock Board · Bio Roadmap">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jskim.kr">
+<meta property="og:title" content="jskim.kr">
+<meta property="og:description" content="Stock Board · Bio Roadmap">
+<meta property="og:url" content="https://www.jskim.kr/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle' fill='%23fff'%3Ej%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --accent-stock: #2563EB;
+  --accent-stock-bg: rgb(37 99 235 / .10);
+  --accent-bio: #059669;
+  --accent-bio-bg: rgb(5 150 105 / .10);
+  --shadow: 0 1px 2px rgb(16 17 20 / .04), 0 8px 24px rgb(16 17 20 / .06);
+  --shadow-hover: 0 2px 4px rgb(16 17 20 / .05), 0 16px 36px rgb(16 17 20 / .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --border: rgb(255 255 255 / .10);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --accent-stock: #60A5FA;
+    --accent-stock-bg: rgb(96 165 250 / .14);
+    --accent-bio: #34D399;
+    --accent-bio-bg: rgb(52 211 153 / .14);
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
+    --shadow-hover: 0 2px 4px rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .5);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+}
+.page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  gap: clamp(24px, 4vh, 40px);
+  min-width: 0;
+}
+.brand {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--text);
+}
+.brand span { color: var(--faint); font-weight: 600; }
+.cards {
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+.card:active { transform: translateY(-1px) scale(.99); }
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.card.stock { --accent: var(--accent-stock); --accent-bg: var(--accent-stock-bg); }
+.card.bio   { --accent: var(--accent-bio);   --accent-bg: var(--accent-bio-bg); }
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  line-height: 1;
+  background: var(--accent-bg);
+  flex-shrink: 0;
+}
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.card-title {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+.card-desc {
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 15px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.go {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.go svg { width: 16px; height: 16px; transition: transform 180ms ease; }
+.card:hover .go svg { transform: translateX(3px); }
+@media (max-width: 639px) {
+  .cards { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .card {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 96px;
+    padding: 20px;
+    gap: 14px 16px;
+  }
+  .card-text { flex: 1 1 0; }
+  .go { display: none; }
+  .icon { width: 50px; height: 50px; font-size: 26px; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .go svg { transition: none; }
+  .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="brand">jskim.kr</h1>
+  <div class="cards">
+    <a class="card stock" href="https://stock.jskim.kr/" aria-label="Stock Board — 주식 매매 · 스캘핑 · 경제지표">
+      <span class="icon" aria-hidden="true">📈</span>
+      <span class="card-text">
+        <span class="card-title">Stock Board</span>
+        <span class="card-desc">주식 매매 · 스캘핑 · 경제지표</span>
+      </span>
+      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+    </a>
+    <a class="card bio" href="https://bio.jskim.kr/" aria-label="Bio Roadmap — 바이오 진로 · 연구실 · 수의학 편입">
+      <span class="icon" aria-hidden="true">🧬</span>
+      <span class="card-text">
+        <span class="card-title">Bio Roadmap</span>
+        <span class="card-desc">바이오 진로 · 연구실 · 수의학 편입</span>
+      </span>
+      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+    </a>
+  </div>
+</main>
+</body>
+</html>
