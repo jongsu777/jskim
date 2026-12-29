@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jskim.kr</title>
-<meta name="description" content="jskim.kr — Stock Board · Bio Roadmap">
+<meta name="description" content="jskim.kr — Stock Board · Bio Roadmap · Dev Roadmap">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jskim.kr">
 <meta property="og:title" content="jskim.kr">
-<meta property="og:description" content="Stock Board · Bio Roadmap">
+<meta property="og:description" content="Stock Board · Bio Roadmap · Dev Roadmap">
 <meta property="og:url" content="https://www.jskim.kr/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='34' font-weight='800' text-anchor='middle' fill='%23fff'%3Ej%3C/text%3E%3C/svg%3E">
@@ -26,6 +26,8 @@
   --accent-stock-bg: rgb(37 99 235 / .10);
   --accent-bio: #059669;
   --accent-bio-bg: rgb(5 150 105 / .10);
+  --accent-dev: #D97706;
+  --accent-dev-bg: rgb(217 119 6 / .11);
   --shadow: 0 1px 2px rgb(16 17 20 / .04), 0 8px 24px rgb(16 17 20 / .06);
   --shadow-hover: 0 2px 4px rgb(16 17 20 / .05), 0 16px 36px rgb(16 17 20 / .12);
 }
@@ -41,6 +43,8 @@
     --accent-stock-bg: rgb(96 165 250 / .14);
     --accent-bio: #34D399;
     --accent-bio-bg: rgb(52 211 153 / .14);
+    --accent-dev: #FBBF24;
+    --accent-dev-bg: rgb(251 191 36 / .14);
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .35);
     --shadow-hover: 0 2px 4px rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .5);
   }
@@ -82,10 +86,10 @@ body {
 .brand span { color: var(--faint); font-weight: 600; }
 .cards {
   width: 100%;
-  max-width: 760px;
+  max-width: 1000px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 22px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
 }
 .card {
   position: relative;
@@ -117,6 +121,7 @@ body {
 }
 .card.stock { --accent: var(--accent-stock); --accent-bg: var(--accent-stock-bg); }
 .card.bio   { --accent: var(--accent-bio);   --accent-bg: var(--accent-bio-bg); }
+.card.dev   { --accent: var(--accent-dev);   --accent-bg: var(--accent-dev-bg); }
 .icon {
   width: 56px;
   height: 56px;
@@ -150,6 +155,21 @@ body {
   line-height: 1.5;
   color: var(--quiet);
 }
+.card-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
 .go {
   margin-top: auto;
   display: inline-flex;
@@ -162,6 +182,12 @@ body {
 }
 .go svg { width: 16px; height: 16px; transition: transform 180ms ease; }
 .card:hover .go svg { transform: translateX(3px); }
+@media (max-width: 899px) {
+  .card { padding: 18px; gap: 12px; min-height: 172px; border-radius: 18px; }
+  .card-title { font-size: 18px; }
+  .icon { width: 46px; height: 46px; font-size: 24px; border-radius: 13px; }
+  .card-desc { font-size: 12.5px; }
+}
 @media (max-width: 639px) {
   .cards { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
   .card {
@@ -264,6 +290,15 @@ body {
       <span class="card-text">
         <span class="card-title">Bio Roadmap</span>
         <span class="card-desc">바이오 진로 · 연구실 · 수의학 편입</span>
+      </span>
+      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+    </a>
+    <a class="card dev" href="https://dev.jskim.kr/" aria-label="개발일정 (Dev Roadmap) — 프로젝트 간트 차트 · 진행 현황 (어드민 전용)">
+      <span class="icon" aria-hidden="true">🛠️</span>
+      <span class="card-text">
+        <span class="card-title">개발일정 (Dev Roadmap)</span>
+        <span class="card-desc">프로젝트 간트 차트 · 진행 현황</span>
+        <span class="card-badge">🔒 어드민 전용</span>
       </span>
       <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
