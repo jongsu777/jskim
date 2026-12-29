@@ -179,6 +179,8 @@ body {
 .contact {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin: calc(-1 * clamp(12px, 2.4vh, 24px)) 0 0;
   font-size: 13px;
@@ -186,6 +188,35 @@ body {
   line-height: 1.4;
   letter-spacing: -0.005em;
   color: var(--faint);
+}
+/* 방문자 카운터 (총 방문자 · 금일 방문자) — 이메일 주소 바로 왼쪽 */
+.visitors {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.visitor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--quiet);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.visitor-label { color: var(--quiet); }
+.visitor-num { color: var(--text); font-weight: 800; }
+@media (max-width: 479px) {
+  .contact { row-gap: 8px; }
+  .contact-sep { display: none; }
 }
 .contact-mail {
   display: inline-flex;
@@ -240,8 +271,61 @@ body {
   <footer class="contact">
     <span>문의</span>
     <span aria-hidden="true">·</span>
+    <span class="visitors" id="siteVisitors" aria-label="방문자 수">
+      <span class="visitor-chip"><span class="visitor-label">총 방문자</span><b class="visitor-num" id="phVisTotal">–</b></span>
+      <span class="visitor-chip"><span class="visitor-label">금일 방문자</span><b class="visitor-num" id="phVisToday">–</b></span>
+    </span>
+    <span class="contact-sep" aria-hidden="true">·</span>
     <a class="contact-mail" href="mailto:help@jskim.kr" aria-label="이메일로 문의하기: help@jskim.kr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg><span>help@jskim.kr</span></a>
   </footer>
 </main>
+<script>
+/* ===== 방문자 카운터: 일일 순방문자(브라우저 기준, KST 날짜 · 같은 브라우저는 하루 1회 집계) ===== */
+(function () {
+  "use strict";
+  var SITE = "portal";
+  var SB_URL = "https://yrgszrdhasikgwoksafl.supabase.co";
+  var SB_KEY = "sb_publishable_R-MoSeRkTvjXtC4s4Dmfnw_lwL6Rtmd";
+  function visitorId() {
+    var id = null;
+    try { id = localStorage.getItem("jskim_visitor_id"); } catch (e) {}
+    if (!id) {
+      try {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") id = window.crypto.randomUUID();
+      } catch (e) {}
+      if (!id) {
+        id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+      }
+      try { localStorage.setItem("jskim_visitor_id", id); } catch (e) {}
+    }
+    return id;
+  }
+  function fmt(n) {
+    try { return Number(n).toLocaleString("ko-KR"); } catch (e) { return String(n); }
+  }
+  function paint(data) {
+    if (!data) return;
+    var t = document.getElementById("phVisTotal");
+    var d = document.getElementById("phVisToday");
+    if (t && typeof data.total_visitors === "number") t.textContent = fmt(data.total_visitors);
+    if (d && typeof data.today_visitors === "number") d.textContent = fmt(data.today_visitors);
+  }
+  function count() {
+    if (typeof fetch !== "function") return;
+    fetch(SB_URL + "/rest/v1/rpc/record_site_visit", {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_site: SITE, p_visitor_id: visitorId() })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(paint).catch(function () {});
+  }
+  count();
+})();
+</script>
 </body>
 </html>
