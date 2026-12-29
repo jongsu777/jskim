@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -215,7 +215,7 @@ body {
   letter-spacing: -0.005em;
   color: var(--faint);
 }
-/* 방문자 카운터 (총 방문자 · 금일 방문자) — 이메일 주소 바로 왼쪽 */
+/* Visitor counter (Total · Today) — just left of the email address */
 .visitors {
   display: inline-flex;
   align-items: center;
@@ -282,37 +282,35 @@ body {
       <span class="card-text">
         <span class="card-title">Stock Board</span>
       </span>
-      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
     <a class="card bio" href="https://bio.jskim.kr/" aria-label="Bio Roadmap">
       <span class="icon" aria-hidden="true">🧬</span>
       <span class="card-text">
         <span class="card-title">Bio Roadmap</span>
       </span>
-      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
-    <a class="card dev" href="https://dev.jskim.kr/" aria-label="Dev Roadmap (어드민 전용)">
+    <a class="card dev" href="https://dev.jskim.kr/" aria-label="Dev Roadmap (Admin only)">
       <span class="icon" aria-hidden="true">🛠️</span>
       <span class="card-text">
         <span class="card-title">Dev Roadmap</span>
-        <span class="card-badge">🔒 어드민 전용</span>
+        <span class="card-badge">🔒 Admin only</span>
       </span>
-      <span class="go" aria-hidden="true">열기 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
   </div>
   <footer class="contact">
-    <span>문의</span>
-    <span aria-hidden="true">·</span>
-    <span class="visitors" id="siteVisitors" aria-label="방문자 수">
-      <span class="visitor-chip"><span class="visitor-label">총 방문자</span><b class="visitor-num" id="phVisTotal">–</b></span>
-      <span class="visitor-chip"><span class="visitor-label">금일 방문자</span><b class="visitor-num" id="phVisToday">–</b></span>
+    <span class="visitors" id="siteVisitors" aria-label="Visitor count">
+      <span class="visitor-chip"><span class="visitor-label">Total</span><b class="visitor-num" id="phVisTotal">–</b></span>
+      <span class="visitor-chip"><span class="visitor-label">Today</span><b class="visitor-num" id="phVisToday">–</b></span>
     </span>
     <span class="contact-sep" aria-hidden="true">·</span>
-    <a class="contact-mail" href="mailto:help@jskim.kr" aria-label="이메일로 문의하기: help@jskim.kr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg><span>help@jskim.kr</span></a>
+    <a class="contact-mail" href="mailto:help@jskim.kr" aria-label="Email help@jskim.kr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg><span>help@jskim.kr</span></a>
   </footer>
 </main>
 <script>
-/* ===== 방문자 카운터: 일일 순방문자(브라우저 기준, KST 날짜 · 같은 브라우저는 하루 1회 집계) ===== */
+/* ===== Visitor counter: daily unique visitors (per browser, KST date · one count per browser per day) ===== */
 (function () {
   "use strict";
   var SITE = "portal";
@@ -336,7 +334,7 @@ body {
     return id;
   }
   function fmt(n) {
-    try { return Number(n).toLocaleString("ko-KR"); } catch (e) { return String(n); }
+    try { return Number(n).toLocaleString("en-US"); } catch (e) { return String(n); }
   }
   function paint(data) {
     if (!data) return;
