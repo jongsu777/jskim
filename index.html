@@ -7,6 +7,14 @@
 <meta name="description" content="jskim.kr — Stock Board · Bio Roadmap · Dev Roadmap · Class">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<!-- PWA (홈 화면 앱 설치 · 2027-01-02) -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="JSKIM">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jskim.kr">
 <meta property="og:title" content="jskim.kr">
@@ -277,11 +285,95 @@ body {
   .card, .go svg, .contact-mail { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* ===== PWA 설치 버튼 (📲 앱 설치 · 2027-01-02) ===== */
+.install-area {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.install-area[hidden] { display: none; }
+.install-chip { display: inline-flex; align-items: center; gap: 1px; min-width: 0; }
+.install-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.25;
+  box-shadow: var(--shadow);
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.install-btn:hover { border-color: var(--accent-stock); }
+.install-btn:focus-visible { outline: 2px solid var(--accent-stock); outline-offset: 2px; }
+.install-x {
+  appearance: none; border: none; background: transparent; color: var(--quiet);
+  font-size: 11px; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; line-height: 1; padding: 0;
+}
+.install-x:hover { background: var(--accent-stock-bg); color: var(--text); }
+.install-chip .pwa-txt-short { display: none; }
+@media (max-width: 620px) {
+  .install-portal .install-btn { font-size: 11.5px; padding: 6px 10px; }
+  .install-portal .install-x { width: 20px; height: 20px; font-size: 10px; }
+}
+/* iOS 홈 화면 추가 안내 모달 */
+.ios-backdrop {
+  position: fixed; inset: 0; z-index: 200; background: rgb(15 23 42 / .48);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.ios-backdrop[hidden] { display: none; }
+.ios-card {
+  width: 100%; max-width: 392px; max-height: calc(100dvh - 32px); overflow-y: auto;
+  background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 20px;
+  padding: 20px 18px 18px; box-shadow: var(--shadow-hover); position: relative; box-sizing: border-box;
+}
+.ios-card h3 { margin: 0 32px 6px 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+.ios-sub { margin: 0 0 14px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); font-weight: 500; }
+.ios-x {
+  position: absolute; top: 12px; right: 12px; appearance: none; border: none; background: transparent;
+  color: var(--quiet); font-size: 15px; width: 30px; height: 30px; border-radius: 9px; cursor: pointer;
+}
+.ios-x:hover { background: var(--accent-stock-bg); color: var(--text); }
+.ios-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.ios-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--ground); min-width: 0; }
+.ios-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: var(--accent-stock); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.ios-step-ico { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; }
+.ios-step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 0; }
+.ios-step-body b { font-size: 13px; font-weight: 800; color: var(--text); }
+.ios-step-body span { font-size: 11.5px; font-weight: 500; color: var(--quiet); line-height: 1.5; }
+.ios-step-body span b { font-size: inherit; color: var(--text); }
+.ios-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+.ios-ok { appearance: none; border: none; background: var(--text); color: var(--ground); font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 20px; border-radius: 11px; cursor: pointer; }
+.ios-ok:hover { opacity: .88; }
+.pwa-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 300;
+  max-width: min(480px, calc(100vw - 24px)); padding: 11px 16px; border-radius: 12px;
+  background: #111214; color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center;
+  box-shadow: 0 14px 34px -10px rgb(15 23 42 / .5); word-break: keep-all;
+}
+.pwa-toast[hidden] { display: none; }
+@media (prefers-color-scheme: dark) {
+  .ios-ok { background: #F4F5F7; color: #101114; }
+  .pwa-toast { background: #F4F5F7; color: #101114; }
+}
 </style>
 </head>
 <body>
+<!-- 📲 앱 설치 칩 (PWA · 2027-01-02) — Android 원터치 / iOS 안내 모달 -->
+<div class="install-area" id="installArea" hidden></div>
 <main class="page">
   <h1 class="brand">jskim.kr</h1>
+  <!-- 보드 카드 순서: 일반 보드(Stock · Bio Roadmap · Class …)를 앞쪽에 두고, Dev(JSKIM Admin)는 항상 맨 오른쪽(끝)에 고정한다. 새 보드는 Dev 카드 앞에 추가할 것. -->
   <div class="cards">
     <a class="card stock" href="https://stock.jskim.kr/" aria-label="Stock Board">
       <span class="icon" aria-hidden="true">📈</span>
@@ -297,19 +389,20 @@ body {
       </span>
       <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
-    <a class="card dev" href="https://dev.jskim.kr/" aria-label="Dev Roadmap (Admin only)">
-      <span class="icon" aria-hidden="true">🛠️</span>
-      <span class="card-text">
-        <span class="card-title">Dev Roadmap</span>
-        <span class="card-badge">🔒 Admin only</span>
-      </span>
-      <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-    </a>
     <a class="card class" href="https://class.jskim.kr/" aria-label="Class (Members only)">
       <span class="icon" aria-hidden="true">🏫</span>
       <span class="card-text">
         <span class="card-title">Class</span>
         <span class="card-badge">🔒 Members only</span>
+      </span>
+      <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+    </a>
+    <!-- Dev 카드: 항상 마지막(맨 오른쪽) — 새 보드 추가 시 이 카드 앞에 넣는다 -->
+    <a class="card dev" href="https://dev.jskim.kr/" aria-label="Dev Roadmap (Admin only)">
+      <span class="icon" aria-hidden="true">🛠️</span>
+      <span class="card-text">
+        <span class="card-title">Dev Roadmap</span>
+        <span class="card-badge">🔒 Admin only</span>
       </span>
       <span class="go" aria-hidden="true">Open <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
@@ -323,6 +416,149 @@ body {
     <a class="contact-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=help@jskim.kr" target="_blank" rel="noopener noreferrer" aria-label="Email help@jskim.kr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.2"/><path d="M3.2 5.6 10 10.8l6.8-5.2"/></svg><span>help@jskim.kr</span></a>
   </footer>
 </main>
+
+<!-- iOS 홈 화면 추가 안내 모달 (PWA · 2027-01-02) -->
+<div class="ios-backdrop" id="iosInstallModal" hidden role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+  <div class="ios-card">
+    <button type="button" class="ios-x" data-pwa-ios-close aria-label="닫기">✕</button>
+    <h3 id="iosInstallTitle">📲 아이폰에서 앱으로 설치하기</h3>
+    <p class="ios-sub">Safari 하단의 공유 버튼으로 <b>홈 화면에 추가</b>를 누르면, 다른 앱처럼 홈 화면 아이콘을 눌러 바로 열 수 있습니다.</p>
+    <ol class="ios-steps">
+      <li class="ios-step" id="iosStep1">
+        <span class="ios-step-num">1</span>
+        <span class="ios-step-ico" aria-hidden="true">⬆️</span>
+        <div class="ios-step-body"><b>하단 공유 버튼 누르기</b><span>Safari 화면 맨 아래 가운데의 <b>공유(⬆️)</b> 버튼을 누릅니다. (iPad는 오른쪽 위)</span></div>
+      </li>
+      <li class="ios-step" id="iosStep2">
+        <span class="ios-step-num">2</span>
+        <span class="ios-step-ico" aria-hidden="true">➕</span>
+        <div class="ios-step-body"><b>“홈 화면에 추가” 선택</b><span>메뉴를 내려 <b>홈 화면에 추가</b>를 누른 뒤 오른쪽 위 <b>추가</b>를 누르면 끝입니다.</span></div>
+      </li>
+    </ol>
+    <div class="ios-foot"><button type="button" class="ios-ok" data-pwa-ios-close>확인</button></div>
+  </div>
+</div>
+<div class="pwa-toast" id="pwaToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ===== PWA 설치 (홈 화면 앱 설치 · 2027-01-02) — manifest + Network-First SW + [📲 앱 설치] / iOS 2단계 안내 ===== */
+(function () {
+  "use strict";
+  var PWA_DISMISS_KEY = "jskim_pwa_install_dismiss_v1";
+  var PWA_DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
+  var installPrompt = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function toast(msg) {
+    var el = $("pwaToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3200);
+  }
+  function pwaIsStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    try { return window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function pwaIsIOS() {
+    try {
+      var ua = navigator.userAgent || "";
+      if (/iPad|iPhone|iPod/.test(ua)) return true;
+      return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    } catch (e) { return false; }
+  }
+  function pwaDismissed() {
+    try {
+      var until = parseInt(localStorage.getItem(PWA_DISMISS_KEY) || "0", 10);
+      return until > Date.now();
+    } catch (e) { return false; }
+  }
+  function pwaMode() {
+    if (pwaIsStandalone()) return "standalone";   // 이미 홈 화면 앱으로 실행 중이면 설치 안내 숨김
+    if (pwaDismissed()) return "hidden";
+    if (installPrompt) return "android";           // beforeinstallprompt 를 받은 Chromium(Android·데스크톱)
+    if (pwaIsIOS()) return "ios";                  // iOS Safari — 네이티브 설치 프롬프트가 없어 2단계 안내
+    return "none";
+  }
+  function pwaInstallHTML(mode) {
+    var label = (mode === "ios") ? "앱 설치 방법" : "앱 설치";
+    return '<span class="install-chip install-portal">' +
+      '<button type="button" class="install-btn" data-pwa-install aria-label="📲 ' + esc(label) + '">📲 ' +
+        '<span class="pwa-txt pwa-txt-full">' + label + '</span><span class="pwa-txt pwa-txt-short">설치</span>' +
+      '</button>' +
+      '<button type="button" class="install-x" data-pwa-dismiss aria-label="앱 설치 안내 닫기" title="7일 동안 보지 않기">✕</button>' +
+    '</span>';
+  }
+  function renderInstallUI() {
+    var mode = pwaMode();
+    var active = (mode === "android" || mode === "ios");
+    var area = $("installArea");
+    if (!area) return;
+    area.hidden = !active;
+    area.innerHTML = active ? pwaInstallHTML(mode) : "";
+  }
+  function pwaDismissInstall() {
+    try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now() + PWA_DISMISS_MS)); } catch (e) {}
+    renderInstallUI();
+    toast("앱 설치 안내를 7일 동안 숨깁니다.");
+  }
+  function openIosModal() { var m = $("iosInstallModal"); if (m) m.hidden = false; }
+  function closeIosModal() { var m = $("iosInstallModal"); if (m) m.hidden = true; }
+  function pwaOpenInstall() {
+    var mode = pwaMode();
+    if (mode === "ios") { openIosModal(); return; }
+    var ev = installPrompt;
+    if (!ev || typeof ev.prompt !== "function") { renderInstallUI(); return; }
+    installPrompt = null;   // beforeinstallprompt 는 1회만 prompt() 가능
+    try {
+      var p = ev.prompt();
+      Promise.resolve(ev.userChoice).catch(function () { return null; }).then(function (choice) {
+        if (choice && choice.outcome === "accepted") toast("📲 홈 화면에 앱을 설치했습니다.");
+        renderInstallUI();
+      });
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) { renderInstallUI(); }
+  }
+  function initPWA() {
+    // 서비스워커 등록 — Network-First 라 항상 최신 index.html, Supabase 등 외부 요청은 bypass (sw.js)
+    if ("serviceWorker" in navigator) {
+      var reg = function () {
+        try { navigator.serviceWorker.register("./sw.js").catch(function () {}); } catch (e) {}
+      };
+      if (document.readyState === "complete") reg();
+      else window.addEventListener("load", reg);
+    }
+    window.addEventListener("beforeinstallprompt", function (e) {
+      try { e.preventDefault(); } catch (err) {}
+      installPrompt = e;
+      renderInstallUI();
+    });
+    window.addEventListener("appinstalled", function () {
+      installPrompt = null;
+      renderInstallUI();
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-pwa-install]")) { e.preventDefault(); pwaOpenInstall(); return; }
+      if (e.target.closest("[data-pwa-dismiss]")) { e.preventDefault(); pwaDismissInstall(); return; }
+      if (e.target.closest("[data-pwa-ios-close]")) { e.preventDefault(); closeIosModal(); return; }
+      if (e.target && e.target.id === "iosInstallModal") closeIosModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeIosModal();
+    });
+    renderInstallUI();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPWA);
+  else initPWA();
+})();
+</script>
 <script>
 /* ===== Visitor counter: daily unique visitors (per browser, KST date · one count per browser per day) ===== */
 (function () {
